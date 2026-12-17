@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Facundo Marco</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/admin.css"></head>
+<body><div class="box">
+<div id="login" class="panel" style="max-width:420px;margin:10vh auto">
+  <h1>Ingresar al panel</h1>
+  <form id="fl" style="grid-template-columns:1fr">
+    <label>Email<input type="email" id="em" required autocomplete="username"></label>
+    <label>Contraseña<input type="password" id="pw" required autocomplete="current-password"></label>
+    <button class="btn btn-wine" type="submit">Ingresar</button>
+    <p class="msg err" id="le"></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <div class="top"><h1>Propiedades</h1><div><a class="btn btn-line btn-sm" href="index.html" target="_blank">Ver sitio</a> <button class="btn btn-line btn-sm" id="out">Salir</button></div></div>
+  <div class="panel"><h2 id="ft" style="font-size:1.3rem;margin-bottom:1rem">Nueva propiedad</h2>
+  <form id="fp">
+    <label>Tipo<select name="tipo"><option>Casa</option><option>Terreno</option><option>Departamento</option><option>Local</option><option>Campo</option></select></label>
+    <label>Estado<select name="tag"><option>Se vende</option><option>Se alquila</option><option>Remate</option><option>Vendida</option></select></label>
+    <label class="full">Título<input name="titulo" required></label>
+    <label>Dirección / zona<input name="lugar" required></label>
+    <label>Precio<input name="precio" value="Consultar"></label>
+    <label class="full">Descripción<textarea name="descripcion"></textarea></label>
+    <label class="full">Foto<input type="file" name="foto" accept="image/*"></label>
+    <label><span><input type="checkbox" name="activa" checked> Visible en la web</span></label>
+    <div class="full"><button class="btn btn-wine" type="submit" id="sv">Guardar</button> <button class="btn btn-line" type="button" id="cn" hidden>Cancelar edición</button> <span class="msg" id="pm"></span></div>
+  </form></div>
+  <div class="panel" id="lista"></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>
