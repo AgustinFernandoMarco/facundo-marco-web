@@ -1,4 +1,4 @@
-const WA = window.WHATSAPP || "5493573451293";
+const WA = window.WHATSAPP || "5493573445906";
 const configurado = window.SUPABASE_URL && !window.SUPABASE_URL.startsWith("PEGAR");
 const db = configurado ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
 
