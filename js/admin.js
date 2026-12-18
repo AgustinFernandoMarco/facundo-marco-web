@@ -17,12 +17,12 @@ async function listar(){
  const {data,error}=await db.from('propiedades').select('*').order('created_at',{ascending:false});
  if(error){$('lista').textContent='Error al cargar: '+error.message;return}
  items=data;
- $('lista').innerHTML=items.length?items.map(p=>`<div class="item"><div class="nofoto" style="${p.imagen_url?'display:none':''}"></div>${p.imagen_url?`<img src="${esc(p.imagen_url)}" alt="">`:''}<div class="${p.activa?'':'off'}"><b>${esc(p.titulo)}</b><br><small>${esc(p.tipo)} · ${esc(p.tag)} · ${esc(p.lugar)}${p.activa?'':' · oculta'}</small></div><button class="btn btn-line btn-sm" data-e="${p.id}">Editar</button><button class="btn btn-line btn-sm" data-d="${p.id}">Borrar</button></div>`).join(''):'<p class="msg">Todavía no hay propiedades.</p>';
+ $('lista').innerHTML=items.length?items.map(p=>`<div class="item"><div class="nofoto" style="${p.imagen_url?'display:none':''}"></div>${p.imagen_url?`<img src="${esc(p.imagen_url)}" alt="">`:''}<div class="${p.activa?'':'off'}"><b>${esc(p.titulo)}</b><br><small>${esc(p.tipo)} · ${esc(p.tag)} · ${esc(p.estado||'Disponible')} · ${esc(p.lugar)}${p.activa?'':' · oculta'}</small></div><button class="btn btn-line btn-sm" data-e="${p.id}">Editar</button><button class="btn btn-line btn-sm" data-d="${p.id}">Borrar</button></div>`).join(''):'<p class="msg">Todavía no hay propiedades.</p>';
 }
 $('lista').onclick=async e=>{
  const ed=e.target.dataset.e,del=e.target.dataset.d;
  if(ed){const p=items.find(x=>x.id===ed),f=$('fp');
-  for(const k of ['tipo','tag','titulo','lugar','precio','descripcion'])f.elements[k].value=p[k]??'';
+  for(const k of ['tipo','tag','titulo','lugar','precio','descripcion','estado'])f.elements[k].value=p[k]??'';
   f.elements.activa.checked=p.activa;editId=p.id;editImg=p.imagen_url;
   $('ft').textContent='Editando propiedad';$('cn').hidden=false;scrollTo({top:0,behavior:'smooth'})}
  if(del&&confirm('¿Borrar esta propiedad?')){
@@ -43,7 +43,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();
    if(ue)throw ue;
    imagen_url=db.storage.from('propiedades').getPublicUrl(path).data.publicUrl;
   }
-  const fila={tipo:f.elements.tipo.value,tag:f.elements.tag.value,titulo:f.elements.titulo.value.trim(),lugar:f.elements.lugar.value.trim(),precio:f.elements.precio.value.trim()||'Consultar',descripcion:f.elements.descripcion.value.trim(),activa:f.elements.activa.checked,imagen_url};
+  const fila={tipo:f.elements.tipo.value,tag:f.elements.tag.value,titulo:f.elements.titulo.value.trim(),lugar:f.elements.lugar.value.trim(),precio:f.elements.precio.value.trim()||'Consultar',descripcion:f.elements.descripcion.value.trim(),estado:f.elements.estado.value,activa:f.elements.activa.checked,imagen_url};
   const {error}=editId?await db.from('propiedades').update(fila).eq('id',editId):await db.from('propiedades').insert(fila);
   if(error)throw error;
   $('pm').textContent='Guardado.';reset();listar();
